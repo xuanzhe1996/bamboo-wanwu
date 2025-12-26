@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大明篾匠 - 灵髓竹编系统</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --明-徽墨: #1a1a1a;
+            --明-宣纸: #f6f2e9;
+            --明-泥金: #c6a052;
+            --明-朱砂: #a62c2b;
+            --明-枯竹: #d4a345;
+            --明-官窑青: #3a4a42;
+        }
+        body {
+            font-family: 'Noto Serif SC', serif;
+            background-color: var(--明-宣纸);
+            color: var(--明-徽墨);
+            margin: 0;
+            overflow: hidden;
+            /* 宣纸纤维背景 */
+            background-image: 
+                url('https://www.transparenttextures.com/patterns/handmade-paper.png'),
+                radial-gradient(circle at 50% 50%, rgba(255,255,255,0.4) 0%, transparent 100%);
+        }
+        canvas { display: block; }
+        
+        .竖书 { writing-mode: vertical-rl; text-orientation: mixed; }
+
+        /* 明式滑动条 */
+        input[type="range"].如意滑杆 {
+            -webkit-appearance: none;
+            background: rgba(26, 26, 26, 0.08);
+            height: 1px;
+            border-radius: 1px;
+        }
+        input[type="range"].如意滑杆::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 12px;
+            height: 12px;
+            background: var(--明-朱砂);
+            border: 1px solid var(--明-宣纸);
+            border-radius: 2px; /* 方形印章感 */
+            cursor: pointer;
+            box-shadow: 0 0 8px rgba(166,44,43,0.2);
+            transition: all 0.2s;
+        }
+        input[type="range"].如意滑杆::-webkit-slider-thumb:hover {
+            transform: scale(1.3) rotate(45deg);
+        }
+
+        /* 朱印按钮 */
+        .朱印按钮 {
+            border: 1px solid var(--明-朱砂);
+            color: var(--明-朱砂);
+            background: transparent;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .朱印按钮:hover {
+            background: var(--明-朱砂);
+            color: var(--明-宣纸);
+        }
+
+        .纸质阴影 {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05), inset 0 0 20px rgba(255,255,255,0.5);
+        }
+
+        ::-webkit-scrollbar { width: 3px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--明-泥金); opacity: 0.5; }
+
+        @keyframes 墨晕 {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .入场动画 { animation: 墨晕 0.8s ease-out forwards; }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@19.0.0",
+    "react-dom": "https://esm.sh/react-dom@19.0.0",
+    "react-dom/client": "https://esm.sh/react-dom@19.0.0/client",
+    "three": "https://esm.sh/three@0.170.0",
+    "three/examples/jsm/controls/OrbitControls": "https://esm.sh/three@0.170.0/examples/jsm/controls/OrbitControls.js?external=three",
+    "three/examples/jsm/controls/TransformControls": "https://esm.sh/three@0.170.0/examples/jsm/controls/TransformControls.js?external=three",
+    "three/": "https://esm.sh/three@0.170.0/",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/"
+  }
+}
+</script>
+</head>
+<body>
+    <div id="root"></div>
+</body>
+</html>
